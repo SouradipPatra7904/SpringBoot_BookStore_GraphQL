@@ -1,0 +1,18 @@
+type Book {
+    id: ID!
+    title: String!
+    isbn: String!
+    publishedDate: String
+    author: Author!
+    categories: [Category!]!
+    copiesAvailable: Int!
+}
+
+type Query {
+    allBooks: [Book!]!
+    bookById(id: ID!): Book
+}
+
+type Mutation {
+    addBook(title: String!, isbn: String!, authorId: ID!, categoryIds: [ID!]!, copies: Int!): Book
+}

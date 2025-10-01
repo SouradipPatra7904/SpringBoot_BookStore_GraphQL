@@ -1,0 +1,10 @@
+type Query {
+  allAuthors: [AuthorDTO!]!
+  authorById(id: ID!): AuthorDTO
+  allBooks: [BookDTO!]!
+  bookById(id: ID!): BookDTO
+  allCategories: [CategoryDTO!]!
+  categoryById(id: ID!): CategoryDTO
+  allUsers: [LibraryUserDTO!]!
+  userById(id: ID!): LibraryUserDTO
+}

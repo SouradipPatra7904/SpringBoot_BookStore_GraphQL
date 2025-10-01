@@ -1,0 +1,6 @@
+type Mutation {
+  createAuthor(input: AuthorInput!): AuthorDTO!
+  createBook(input: BookInput!): BookDTO!
+  createCategory(input: CategoryInput!): CategoryDTO!
+  createUser(input: LibraryUserInput!): LibraryUserDTO!
+}

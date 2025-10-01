@@ -1,0 +1,10 @@
+type LibraryUserDTO {
+  id: ID!
+  name: String!
+  email: String!
+}
+
+input LibraryUserInput {
+  name: String!
+  email: String!
+}

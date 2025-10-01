@@ -1,6 +1,8 @@
 package souradippatra.SpringBoot_BookStore_GraphQL.model;
 
 import jakarta.persistence.*;
+
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -11,8 +13,8 @@ public class Author {
     private String name;
     private String bio;
     
-    @OneToMany(mappedBy = "author")
-    private List<Book> books;
+    @OneToMany(mappedBy = "author", cascade = CascadeType.ALL)
+    private List<Book> books = new ArrayList<>();;
 
     public Author() {}
     

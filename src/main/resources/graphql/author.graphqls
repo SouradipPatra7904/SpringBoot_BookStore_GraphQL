@@ -1,0 +1,9 @@
+type AuthorDTO {
+  id: ID!
+  name: String!
+  books: [BookDTO!]
+}
+
+input AuthorInput {
+  name: String!
+}

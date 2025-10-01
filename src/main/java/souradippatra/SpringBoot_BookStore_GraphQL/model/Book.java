@@ -2,6 +2,7 @@ package souradippatra.SpringBoot_BookStore_GraphQL.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -14,10 +15,16 @@ public class Book {
     private int copiesAvailable;
 
     @ManyToOne
+    @JoinColumn(name = "author_id")
     private Author author;
 
     @ManyToMany
-    private List<Category> categories;
+    @JoinTable(
+    name = "book_category",
+    joinColumns = @JoinColumn(name = "book_id"),
+    inverseJoinColumns = @JoinColumn(name = "category_id")
+    )
+    private List<Category> categories = new ArrayList<>();
 
     public Book(Long id, String title, String isbn, LocalDate publishedDate, int copiesAvailable, Author author,
             List<Category> categories) {

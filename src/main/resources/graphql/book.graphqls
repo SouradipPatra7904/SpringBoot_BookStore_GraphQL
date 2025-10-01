@@ -1,18 +1,12 @@
-type Book {
-    id: ID!
-    title: String!
-    isbn: String!
-    publishedDate: String
-    author: Author!
-    categories: [Category!]!
-    copiesAvailable: Int!
+type BookDTO {
+  id: ID!
+  title: String!
+  author: AuthorDTO!
+  categories: [CategoryDTO!]
 }
 
-type Query {
-    allBooks: [Book!]!
-    bookById(id: ID!): Book
-}
-
-type Mutation {
-    addBook(title: String!, isbn: String!, authorId: ID!, categoryIds: [ID!]!, copies: Int!): Book
+input BookInput {
+  title: String!
+  authorId: ID!
+  categoryIds: [ID!]
 }

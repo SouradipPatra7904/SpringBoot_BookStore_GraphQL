@@ -1,6 +1,8 @@
 package souradippatra.SpringBoot_BookStore_GraphQL.model;
 
 import jakarta.persistence.*;
+
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -11,7 +13,7 @@ public class LibraryUser {
     private String email;
 
     @ManyToMany
-    private List<Book> borrowedBooks;
+    private List<Book> borrowedBooks = new ArrayList<>();
 
     public LibraryUser() {
     }

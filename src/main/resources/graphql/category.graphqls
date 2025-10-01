@@ -1,0 +1,9 @@
+type CategoryDTO {
+  id: ID!
+  name: String!
+  books: [BookDTO!]
+}
+
+input CategoryInput {
+  name: String!
+}

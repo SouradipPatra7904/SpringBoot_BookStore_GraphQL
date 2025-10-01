@@ -1,9 +1,11 @@
 package souradippatra.SpringBoot_BookStore_GraphQL.mapper;
 
 import souradippatra.SpringBoot_BookStore_GraphQL.model.Book;
+import souradippatra.SpringBoot_BookStore_GraphQL.model.Category;
 import souradippatra.SpringBoot_BookStore_GraphQL.dto.BookDTO;
 import org.springframework.stereotype.Component;
-import java.util.stream.Collectors;
+
+import java.util.List;
 
 @Component
 public class BookMapper {
@@ -15,7 +17,11 @@ public class BookMapper {
         dto.setPublishedDate(book.getPublishedDate());
         dto.setCopiesAvailable(book.getCopiesAvailable());
         dto.setAuthorId(book.getAuthor().getId());
-        dto.setCategoryIds(book.getCategories().stream().map(c -> c.getId()).collect(Collectors.toList()));
+        dto.setCategoryIds(
+            book.getCategories() != null
+                ? book.getCategories().stream().map(Category::getId).toList()
+                : List.of()
+        );        
         return dto;
     }
 

@@ -1,0 +1,137 @@
+# ==========================
+#       MUTATIONS
+# ==========================
+
+# Create Author
+mutation {
+  createAuthor(input: { name: "Test Author" }) {
+    id
+    name
+  }
+}
+
+# Create Category
+mutation {
+  createCategory(input: { name: "Fiction" }) {
+    id
+    name
+  }
+}
+
+# Create Book
+mutation {
+  createBook(input: {
+    title: "The Great Gatsby"
+    authorId: 1
+    categoryIds: [1]
+  }) {
+    id
+    title
+    author {
+      id
+      name
+    }
+    categories {
+      id
+      name
+    }
+  }
+}
+
+# Create Library User
+mutation {
+  createUser(input: {
+    name: "John Doe"
+    email: "john.doe@example.com"
+  }) {
+    id
+    name
+    email
+  }
+}
+
+# ==========================
+#       QUERIES
+# ==========================
+
+# Fetch all Authors
+query {
+  allAuthors {
+    id
+    name
+  }
+}
+
+# Fetch Author by ID
+query {
+  authorById(id: 1) {
+    id
+    name
+  }
+}
+
+# Fetch all Categories
+query {
+  allCategories {
+    id
+    name
+  }
+}
+
+# Fetch Category by ID
+query {
+  categoryById(id: 1) {
+    id
+    name
+  }
+}
+
+# Fetch all Books
+query {
+  allBooks {
+    id
+    title
+    author {
+      id
+      name
+    }
+    categories {
+      id
+      name
+    }
+  }
+}
+
+# Fetch Book by ID
+query {
+  bookById(id: 6) {
+    id
+    title
+    author {
+      id
+      name
+    }
+    categories {
+      id
+      name
+    }
+  }
+}
+
+# Fetch all Users
+query {
+  allUsers {
+    id
+    name
+    email
+  }
+}
+
+# Fetch User by ID
+query {
+  userById(id: 1) {
+    id
+    name
+    email
+  }
+}

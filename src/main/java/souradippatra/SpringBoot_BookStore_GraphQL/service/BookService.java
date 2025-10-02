@@ -40,9 +40,11 @@ public class BookService {
     }
 
 public BookDTO createBook(String title, Long authorId, List<Long> categoryIds) {
+    // fetch author
     Author author = authorRepository.findById(authorId)
-            .orElseThrow(() -> new ResourceNotFoundException("Author not found"));
+            .orElseThrow(() -> new ResourceNotFoundException("Author not found with id " + authorId));
 
+    // fetch categories
     List<Category> categories = categoryIds != null
             ? categoryIds.stream()
                 .map(id -> categoryRepository.findById(id)
@@ -50,14 +52,19 @@ public BookDTO createBook(String title, Long authorId, List<Long> categoryIds) {
                 .toList()
             : List.of();
 
-    BookDTO dto = new BookDTO();
-    dto.setTitle(title);
-    dto.setAuthorId(authorId);
-    dto.setCategoryIds(categoryIds);
+    // create book entity
+    Book book = new Book();
+    book.setTitle(title);
+    book.setAuthor(author);
+    book.setCategories(categories.isEmpty() ? null : List.copyOf(categories));
 
-    Book book = bookMapper.toEntity(dto);
-    return bookMapper.toDTO(bookRepository.save(book));
+    // save
+    Book savedBook = bookRepository.save(book);
+
+    // map to DTO
+    return bookMapper.toDTO(savedBook); // includes author & categories now
 }
+
 
 
 }

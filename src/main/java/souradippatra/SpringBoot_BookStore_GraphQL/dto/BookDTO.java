@@ -3,6 +3,9 @@ package souradippatra.SpringBoot_BookStore_GraphQL.dto;
 import java.time.LocalDate;
 import java.util.List;
 
+import lombok.Data;
+
+@Data
 public class BookDTO {
     private Long id;
     private String title;
@@ -11,6 +14,8 @@ public class BookDTO {
     private int copiesAvailable;
     private Long authorId;
     private List<Long> categoryIds;
+    private AuthorDTO author;              // full author info
+    private List<CategoryDTO> categories;  // full categories
     
     public BookDTO(Long id, String title, String isbn, LocalDate publishedDate, int copiesAvailable, Long authorId,
             List<Long> categoryIds) {
